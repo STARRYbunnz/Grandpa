@@ -6,7 +6,7 @@ public class interlek : MonoBehaviour
 {
     [SerializeField] private string sceneName = "G_Setting";
     [SerializeField] private KeyCode interactKey = KeyCode.E;
-    [SerializeField] private GameObject promptUI; // ข้อความ "กด E" (ไม่ใส่ก็ได้)
+    [SerializeField] private GameObject promptUI; 
 
     private bool playerInRange;
 

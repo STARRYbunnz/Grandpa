@@ -9,7 +9,7 @@ public class cam : MonoBehaviour
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.visible = true; //true false
     }
 
     void Update()
