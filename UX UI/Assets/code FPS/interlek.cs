@@ -6,13 +6,12 @@ public class interlek : MonoBehaviour
 {
     [SerializeField] private string sceneName = "G_Setting";
     [SerializeField] private KeyCode interactKey = KeyCode.E;
-    [SerializeField] private GameObject promptUI; 
+    [SerializeField] private GameObject promptUI;
 
     private bool playerInRange;
 
     private void Reset()
     {
-       
         GetComponent<Collider>().isTrigger = true;
     }
 
@@ -25,8 +24,16 @@ public class interlek : MonoBehaviour
     {
         if (playerInRange && Input.GetKeyDown(interactKey))
         {
-            SceneManager.LoadScene(sceneName);
+            ShowCursor();                      
+            Time.timeScale = 1f;              
+            SceneManager.LoadScene(sceneName); //ไม่ต้องเเก้ชื้อ
         }
+    }
+
+    private void ShowCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     private void OnTriggerEnter(Collider other)

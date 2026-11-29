@@ -20,6 +20,8 @@ public class SlidePanel : MonoBehaviour
 
         openPos = panel.anchoredPosition;
         closedPos = openPos + Vector2.down * slideDistance;
+
+        Debug.Log($"open={openPos} closed={closedPos}");
     }
 
     public void Toggle()
@@ -32,18 +34,19 @@ public class SlidePanel : MonoBehaviour
     {
         if (slidOut) return;
         slidOut = true;
-        Slide(closedPos);
+        Slide(closedPos); 
     }
 
     public void SlideIn()
     {
         if (!slidOut) return;
         slidOut = false;
-        Slide(openPos);
+        Slide(openPos); 
     }
 
     void Slide(Vector2 target)
     {
+        Debug.Log($"open={openPos} closed={closedPos}");
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(SlideRoutine(target));
     }
