@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ImageÀ¡ÿπ : MonoBehaviour
+public class ImageF : MonoBehaviour
 {
     public RectTransform targetImage;
     public float distance = 50f;  
