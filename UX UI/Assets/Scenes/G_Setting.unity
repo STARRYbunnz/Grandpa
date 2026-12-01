@@ -971,6 +971,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &326985696
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1769,6 +1773,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &507692378
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -3259,6 +3267,10 @@ MonoBehaviour:
   customer: {fileID: 1202057827}
   payment: {fileID: 1202057826}
   changeZone: {fileID: 808300052}
+  introLines:
+  - Hello! Here's my payment, meow~
+  introSeconds: 5
+  introDelay: 0.3
   rightLines:
   - Perfect! Thank you, see you again!
   wrongLines:
@@ -4634,7 +4646,7 @@ RectTransform:
   m_GameObject: {fileID: 1017901990}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.0849, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 977589050}
@@ -5658,6 +5670,10 @@ MonoBehaviour:
   customer: {fileID: 0}
   payment: {fileID: 0}
   changeZone: {fileID: 0}
+  introLines:
+  - Hello! Here's my payment, meow~
+  introSeconds: 5
+  introDelay: 0.3
   rightLines:
   - Perfect! Thank you, see you again!
   wrongLines:
@@ -5993,6 +6009,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &1159836086
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6192,7 +6212,7 @@ MonoBehaviour:
   dialogueText: {fileID: 1017901992}
   lines:
   - Hello! Can I get {n} candies please?
-  - Here is my money!
+  - 'Here is my money! '
   charsPerSecond: 30
   pauseBetweenLines: 1
   pauseAfterLastLine: 0.5
@@ -7993,6 +8013,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &1766882278
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8552,6 +8576,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &1945593608
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8877,6 +8905,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &2040037685
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9144,6 +9176,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!1 &2089172782
 GameObject:
   m_ObjectHideFlags: 0
@@ -10262,6 +10298,10 @@ MonoBehaviour:
   smoothDrag: 1
   dragFollowSpeed: 20
   debugLog: 1
+  heldScaleMultiplier: 1.2
+  scaleSpeed: 10
+  bounceHeight: 25
+  bounceDuration: 0.3
 --- !u!225 &8743611206681389345
 CanvasGroup:
   m_ObjectHideFlags: 0
