@@ -16,7 +16,7 @@ public class CustomerDialogue : MonoBehaviour
     public string[] lines =
     {
         "Hello! Can I get {n} candies please?",
-        "Here is my money!"
+        "Here is my money !"
     };
 
     [Header("Timing")]

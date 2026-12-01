@@ -46,7 +46,7 @@ public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     {
         if (dropArea) return;
 
-        // 1) Find by marker component (include inactive objects)
+        
         DropAreaMarker marker = FindFirstObjectByType<DropAreaMarker>(FindObjectsInactive.Include);
         if (marker)
         {
@@ -54,7 +54,6 @@ public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
             return;
         }
 
-        // 2) Fallback: find by tag
         try
         {
             GameObject tagged = GameObject.FindGameObjectWithTag(dropAreaTag);
@@ -62,7 +61,7 @@ public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
         }
         catch (UnityException)
         {
-            // Tag doesn't exist in the project; ignore.
+            
         }
 
         if (!dropArea)
@@ -73,7 +72,7 @@ public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     {
         rect.localScale = Vector3.Lerp(rect.localScale, targetScale, Time.deltaTime * scaleSpeed);
 
-        // Retry lookup in case the drop area spawns after this object
+       
         if (!dropArea)
         {
             FindDropArea();

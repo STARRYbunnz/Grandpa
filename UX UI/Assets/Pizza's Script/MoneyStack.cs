@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -21,6 +22,11 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     public float dragFollowSpeed = 2f;
     public bool debugLog = true; // DEBUG
 
+    public float heldScaleMultiplier = 1.2f;
+    public float scaleSpeed = 10f;
+    public float bounceHeight = 25f;
+    public float bounceDuration = 0.3f;
+
     public int Value => (int)denomination;
     public Vector3 OriginalScale { get; private set; }
     public DropZone CurrentZone { get; internal set; }
@@ -37,6 +43,9 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     bool dragging;
     Vector2 target;
     DropZone lastZone;
+
+    Vector3 targetScale;
+    Coroutine bounceRoutine;
 
     void Log(string msg) // DEBUG
     {
@@ -61,6 +70,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         startPos = rect.anchoredPosition;
         startRot = rect.localRotation;
         OriginalScale = rect.localScale;
+        targetScale = OriginalScale;
 
         Log($"Awake: parent={startParent.name} index={startIndex} pos={startPos} canvas={(canvas ? canvas.name : "NULL")}"); // DEBUG
     }
@@ -68,6 +78,13 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     public void OnBeginDrag(PointerEventData e)
     {
         dragging = true;
+
+       
+        if (bounceRoutine != null)
+        {
+            StopCoroutine(bounceRoutine);
+            bounceRoutine = null;
+        }
 
         lastZone = CurrentZone;
         Log($"BeginDrag: lastZone={(lastZone ? lastZone.name : "none")} pos={rect.anchoredPosition}"); // DEBUG
@@ -83,6 +100,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         if (root) rect.SetParent(root.transform, true);
         rect.SetAsLastSibling();
         rect.localScale = OriginalScale;
+        targetScale = OriginalScale * heldScaleMultiplier; 
         ResetZ();
 
         target = rect.anchoredPosition;
@@ -106,6 +124,10 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
     void Update()
     {
+        
+        if (dragging || (rect.localScale - targetScale).sqrMagnitude > 0.00001f)
+            rect.localScale = Vector3.Lerp(rect.localScale, targetScale, Time.deltaTime * scaleSpeed);
+
         if (!dragging || !smoothDrag) return;
 
         float t = 1f - Mathf.Exp(-dragFollowSpeed * Time.deltaTime);
@@ -117,6 +139,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     {
         dragging = false;
         group.blocksRaycasts = true;
+        targetScale = OriginalScale; 
 
         bool found = DropZone.FindZoneAtScreenPoint(e.position, e.pressEventCamera, out DropZone zone, this);
         Log($"EndDrag: screenPos={e.position} foundZone={found} zone={(zone ? zone.name : "none")} canAccept={(found && zone && zone.CanAccept(this))}"); // DEBUG
@@ -126,6 +149,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             Log($"-> placed in {zone.name}"); // DEBUG
             zone.PlaceMoney(this);
             CurrentZone = zone;
+            StartBounce();
             return;
         }
 
@@ -134,6 +158,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             Log($"-> returned to lastZone {lastZone.name}"); // DEBUG
             lastZone.PlaceMoney(this);
             CurrentZone = lastZone;
+            StartBounce();
             return;
         }
 
@@ -145,5 +170,31 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         rect.localRotation = startRot;
         rect.localScale = OriginalScale;
         CurrentZone = null;
+    }
+
+    void StartBounce()
+    {
+        if (bounceRoutine != null) StopCoroutine(bounceRoutine);
+        bounceRoutine = StartCoroutine(BounceRoutine());
+    }
+
+    IEnumerator BounceRoutine()
+    {
+       
+        yield return null;
+
+        Vector2 landed = rect.anchoredPosition;
+        float timer = 0f;
+
+        while (timer < bounceDuration)
+        {
+            timer += Time.deltaTime;
+            float t = timer / bounceDuration;
+            rect.anchoredPosition = landed + Vector2.up * (bounceHeight * Mathf.Sin(t * Mathf.PI));
+            yield return null;
+        }
+
+        rect.anchoredPosition = landed;
+        bounceRoutine = null;
     }
 }
