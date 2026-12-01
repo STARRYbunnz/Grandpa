@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(RectTransform))]
-public class FallingDraggableUI : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     [HideInInspector] public RectTransform dropArea; 
     public Canvas canvas;
