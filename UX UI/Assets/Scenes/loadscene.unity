@@ -618,6 +618,7 @@ GameObject:
   - component: {fileID: 1319941989}
   - component: {fileID: 1319941991}
   - component: {fileID: 1319941990}
+  - component: {fileID: 1319941992}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -634,16 +635,16 @@ RectTransform:
   m_GameObject: {fileID: 1319941988}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7601158, y: 0.7601158, z: 0.7601158}
+  m_LocalScale: {x: 1.3270471, y: 0.442777, z: 0.442777}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 286603764}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -5.4, y: 0}
-  m_SizeDelta: {x: 20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -5.399994, y: 0.8}
+  m_SizeDelta: {x: 20, y: 19.3}
+  m_Pivot: {x: 0.49999964, y: 0.5}
 --- !u!114 &1319941990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,7 +665,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6339f67d75bf00c40ae64979d1d04f69, type: 3}
+  m_Sprite: {fileID: 1074988591, guid: 35440aa82c5567e4f80242cdc539c32a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -672,7 +673,7 @@ MonoBehaviour:
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
-  m_UseSpriteMesh: 0
+  m_UseSpriteMesh: 1
   m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1319941991
 CanvasRenderer:
@@ -682,6 +683,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1319941988}
   m_CullTransparentMesh: 1
+--- !u!95 &1319941992
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319941988}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8198a027fdd23ac4fbefcc8cb36baf0e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1494887297
 GameObject:
   m_ObjectHideFlags: 0
@@ -782,7 +804,7 @@ RectTransform:
   m_GameObject: {fileID: 1869749549}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.37220824, y: 0.41976404, z: 1}
+  m_LocalScale: {x: 7.9047866, y: 8.914755, z: 21.237537}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1494887298}
