@@ -3,15 +3,18 @@ using UnityEngine;
 
 public class CustomerPayment : MonoBehaviour
 {
-    [Header("References")]
     public UISpawner candySpawner;
     public DropZone dropZone;
     public RectTransform spawnParent;
 
-
     public List<MoneyStack> moneyPrefabs = new List<MoneyStack>();
     public int pricePerCandy = 20;
     public bool waitForDialogue = true;
+
+    //Payment Randomness
+    [SerializeField] private int maxPerPick = 5;
+    [SerializeField, Range(0f, 1f)] private float extraChance = 0.7f;
+    [SerializeField] private int maxOverpay = 200;
 
     public int candyCount;
     public int totalPrice;
@@ -109,30 +112,44 @@ public class CustomerPayment : MonoBehaviour
         totalPrice = candies * pricePerCandy;
         moneyGiven = 0;
 
+
+        int smallest = moneyPrefabs[0].Value;
+        int overpay = Random.Range(0, maxOverpay / smallest + 1) * smallest;
+        int target = totalPrice + overpay;
+
         while (true)
         {
-            int remaining = totalPrice - moneyGiven;
+            int remaining = target - moneyGiven;
             List<MoneyStack> fits = moneyPrefabs.FindAll(m => m.Value <= remaining);
             if (fits.Count == 0) break;
 
-            MoneyStack pick = Random.value < 0.5f
+            MoneyStack pick = Random.value < 0.2f
                 ? fits[fits.Count - 1]
                 : fits[Random.Range(0, fits.Count)];
 
-            PlaceInZone(pick);
-            moneyGiven += pick.Value;
-        }
+            int maxCount = remaining / pick.Value;
 
-        foreach (MoneyStack m in moneyPrefabs)
-        {
-            if (moneyGiven + m.Value > totalPrice)
+            int count = 1;
+            while (count < Mathf.Min(maxCount, maxPerPick) && Random.value < extraChance)
+                count++;
+
+            for (int i = 0; i < count; i++)
             {
-                PlaceInZone(m);
-                moneyGiven += m.Value;
-                break;
+                PlaceInZone(pick);
+                moneyGiven += pick.Value;
+            }
+
+
+            foreach (MoneyStack m in moneyPrefabs)
+            {
+                if (moneyGiven + m.Value > totalPrice)
+                {
+                    PlaceInZone(m);
+                    moneyGiven += m.Value;
+                    break;
+                }
             }
         }
-
         Debug.Log("Candies: " + candyCount + " | Price: " + totalPrice +
                   " | Money in zone: " + dropZone.TotalValue +
                   " | Change: " + (dropZone.TotalValue - totalPrice));

@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class Endloop : MonoBehaviour
 {
     [SerializeField] private TimerManager timerManager;
-    [SerializeField] private string sceneName = "FPS";
+    [SerializeField] private string sceneName = "G_Conclude";
 
     private bool gameEnd;
 

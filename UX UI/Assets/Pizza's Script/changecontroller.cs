@@ -7,33 +7,17 @@ public class ChangeController : MonoBehaviour
 {
     enum Phase { Idle, Calculating, CollectingMoney, GivingChange, Done }
 
-    [Header("References")]
-    public CustomerPayment payment;      
-    public CalculationChecker checker;   
-    public DropZone[] cashierZones;      
-    public SlidePanel cashierPanel;       
-    public CustomerDialogue dialogue;    
+    public CustomerPayment payment;
+    public CalculationChecker checker;
+    public DropZone[] cashierZones;
+    public SlidePanel cashierPanel;
 
-    [Header("Behaviour")]
-    [Tooltip("Check the change automatically when the right amount is in the zone. " +
-             "You can also call ConfirmChange() from a button.")]
-    public bool autoCheck = false;       
+    public bool autoCheck = false;
     public float finishDelay = 1.5f;
 
-    [Header("Confirm button")]
-    [Tooltip("Shown only while the player is giving change. Pressing it checks the change.")]
     public Button confirmButton;
 
-    [Header("Customer lines")]
-    public string collectHint = "Please put my money in the cashier first.";
-    public string askChange = "Can I have my change, please?";
-    public string[] tooMuchLines = { "That's too much change!", "You're giving me too much!" };
-    public string[] notEnoughLines = { "That's not enough change.", "Hmm, I'm missing some change." };
-    public string[] thanksLines = { "Thank you! Have a nice day!", "Perfect, thanks!" };
-    public float reactionSeconds = 2f;
-
-    [Header("Events")]
-    public UnityEvent onCustomerFinished; 
+    public UnityEvent onCustomerFinished;
     Phase phase = Phase.Idle;
 
     DropZone CustomerZone => payment ? payment.dropZone : null;
@@ -73,8 +57,7 @@ public class ChangeController : MonoBehaviour
     void OnCalculatedCorrectly()
     {
         phase = Phase.CollectingMoney;
-        Say(collectHint);
-        Evaluate(); 
+        Evaluate();
     }
 
     void OnZoneChanged(int _)
@@ -90,19 +73,16 @@ public class ChangeController : MonoBehaviour
 
             if (RequiredChange <= 0)
             {
-                Finish();   
+                Finish();
                 return;
             }
 
-            SetConfirmVisible(true);   
-            Say(askChange);
+            SetConfirmVisible(true);
         }
 
         if (phase == Phase.GivingChange && autoCheck)
         {
-            int given = GivenChange();
-            if (given == RequiredChange) Finish();
-            else if (given > RequiredChange) Say(Pick(tooMuchLines));
+            if (GivenChange() == RequiredChange) Finish();
         }
     }
 
@@ -110,10 +90,7 @@ public class ChangeController : MonoBehaviour
     {
         if (phase != Phase.GivingChange) return;
 
-        int given = GivenChange();
-        if (given == RequiredChange) Finish();
-        else if (given > RequiredChange) Say(Pick(tooMuchLines));
-        else Say(Pick(notEnoughLines));
+        if (GivenChange() == RequiredChange) Finish();
     }
 
     bool AllCustomerMoneyInCashier()
@@ -156,7 +133,6 @@ public class ChangeController : MonoBehaviour
         phase = Phase.Done;
         SetConfirmVisible(false);
 
-        Say(Pick(thanksLines));
         StartCoroutine(FinishRoutine());
     }
 
@@ -183,18 +159,5 @@ public class ChangeController : MonoBehaviour
     void SetConfirmVisible(bool visible)
     {
         if (confirmButton) confirmButton.gameObject.SetActive(visible);
-    }
-
-    string Pick(string[] options)
-    {
-        return (options == null || options.Length == 0)
-            ? ""
-            : options[Random.Range(0, options.Length)];
-    }
-
-    void Say(string message)
-    {
-        if (dialogue && !string.IsNullOrEmpty(message))
-            dialogue.Say(message, reactionSeconds);
     }
 }

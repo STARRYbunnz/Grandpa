@@ -7,8 +7,12 @@ public class ConfirmController : MonoBehaviour
     public CustomerDialogue customer;
     public CustomerPayment payment;
     public DropZone changeZone;
+    public UISpawner candySpawner;
 
-    public string[] introLines = { "Hello! Here's my payment, meow~" };
+    public string[] requestLine = { "Hello! Can I get {n} candies please?" };
+    public float requestSeconds = 3f;
+
+    public string[] introLines = { "Here's my payment, meow~" };
     public float introSeconds = 5f;
     public float introDelay = 0.3f;
 

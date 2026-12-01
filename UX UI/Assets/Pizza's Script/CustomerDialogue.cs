@@ -4,23 +4,20 @@ using TMPro;
 
 public class CustomerDialogue : MonoBehaviour
 {
-    [Header("References")]
-    public UISpawner candySpawner;        
-    public CustomerPayment payment;      
-    public GameObject dialogueBox;        
-    public TMP_Text dialogueText;         
+    public UISpawner candySpawner;
+    public CustomerPayment payment;
+    public GameObject dialogueBox;
+    public TMP_Text dialogueText;
 
-    [Header("Dialogue lines")]
-    [Tooltip("Use {n} where the number of candies should appear.")]
+
     [TextArea(2, 4)]
     public string[] lines =
     {
-        "Hello! Can I get {n} candies please?",
-        "Here is my money !"
+        //"Hello! Can I get {n} candies please?",
+        //"Here is my money !"
     };
 
-    [Header("Timing")]
-    public float charsPerSecond = 30f;   
+    public float charsPerSecond = 30f;
     public float pauseBetweenLines = 1.0f;
     public float pauseAfterLastLine = 0.5f;
     public bool hideBoxWhenDone = true;
