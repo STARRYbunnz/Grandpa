@@ -1321,6 +1321,7 @@ GameObject:
   - component: {fileID: 408970090}
   - component: {fileID: 408970092}
   - component: {fileID: 408970091}
+  - component: {fileID: 408970093}
   m_Layer: 5
   m_Name: re
   m_TagString: Untagged
@@ -1385,6 +1386,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408970089}
   m_CullTransparentMesh: 1
+--- !u!114 &408970093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408970089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3d25ed6d0c4344eb55c7940442795e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 408970090}
+  targetY: 166
+  startOffset: 300
+  delay: 0
+  duration: 0.6
+  overshoot: 1.2
 --- !u!1 &438308910
 GameObject:
   m_ObjectHideFlags: 0
@@ -9230,7 +9249,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerSlider: {fileID: 1938285980}
-  gameTime: 5
+  gameTime: 30
+  startDelay: 0
 --- !u!4 &2116080783
 Transform:
   m_ObjectHideFlags: 0
