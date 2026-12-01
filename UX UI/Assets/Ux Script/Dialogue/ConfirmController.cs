@@ -3,13 +3,15 @@ using UnityEngine.UI;
 
 public class ConfirmController : MonoBehaviour
 {
-    [Header("References")]
-    public GameObject confirmPanel;          
-    public CustomerDialogue customer;        
-    public CustomerPayment payment;          
-    public DropZone changeZone;              
+    public GameObject confirmPanel;
+    public CustomerDialogue customer;
+    public CustomerPayment payment;
+    public DropZone changeZone;
 
-    [Header("Lines")]
+    public string[] introLines = { "Hello! Here's my payment, meow~" };
+    public float introSeconds = 5f;
+    public float introDelay = 0.3f;
+
     public string[] rightLines = { "Perfect! Thank you, see you again!" };
     public string[] wrongLines =
     {
@@ -19,7 +21,7 @@ public class ConfirmController : MonoBehaviour
     public string[] emptyLines = { "Where's my change?" };
     public float lineSeconds = 2f;
 
-    public System.Action OnConfirmedCorrect; 
+    public System.Action OnConfirmedCorrect;
 
     void Awake()
     {
@@ -30,6 +32,17 @@ public class ConfirmController : MonoBehaviour
         btn.targetGraphic = img;
         btn.onClick.AddListener(OnConfirmClicked);
         confirmPanel.SetActive(false);
+    }
+
+    void Start()
+    {
+        Invoke(nameof(ShowIntro), introDelay);
+    }
+
+    void ShowIntro()
+    {
+        if (customer && introLines != null && introLines.Length > 0)
+            customer.Say(introLines[Random.Range(0, introLines.Length)], introSeconds);
     }
 
     void OnConfirmClicked()
