@@ -31,6 +31,6 @@ public class HighScoreManager : MonoBehaviour
     void UpdateLabel()
     {
         if (label)
-            label.text = "Best: " + highScore;
+            label.text = highScore.ToString();
     }
 }

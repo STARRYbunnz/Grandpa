@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class ConpletedLoops : MonoBehaviour
+public class CompletedLoops : MonoBehaviour
 {
     public TMP_Text label;
 
