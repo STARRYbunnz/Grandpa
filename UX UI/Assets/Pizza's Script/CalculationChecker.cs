@@ -49,7 +49,7 @@ public class CalculationChecker : MonoBehaviour
         int answer = GetExpectedValue();
         bool correct = Mathf.Abs(value - answer) < 0.01f;
 
-        Debug.Log("CalculationChecker: player answered " + value + " | correct answer " + answer); //Debug
+        Debug.Log("CalculationChecker: player answered " + value + " | correct answer " + answer); 
 
         if (correct)
         {

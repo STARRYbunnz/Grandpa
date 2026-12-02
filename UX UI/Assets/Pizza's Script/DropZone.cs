@@ -7,21 +7,18 @@ public class DropZone : MonoBehaviour
 {
     public static readonly List<DropZone> ActiveZones = new List<DropZone>();
 
-    [Header("Accept filter")]
-    [Tooltip("Tick to let this zone take only one kind of money (e.g. a cashier stack of 20s).")]
+ 
     public bool onlyAcceptDenomination = false;
     public MoneyStack.Denomination acceptedDenomination = MoneyStack.Denomination.Twenty;
 
-    [Header("Drop detection")]
-    [Tooltip("Extra pixels around this zone where a drop still counts. " +
-             "Use 20-40 on small zones (like coin slots) so you don't have to drop exactly on them.")]
+    
     public float dropTolerance = 0f;
 
-    [Header("Tilt")]
+    
     public float minTiltAngle = 6f;
     public float maxTiltAngle = 22f;
 
-    [Header("Placement (UI pixels)")]
+    
     public float minDistanceBetweenStacks = 40f;
     public int maxPlacementAttempts = 15;
     public int maxStacksInZone = 20;

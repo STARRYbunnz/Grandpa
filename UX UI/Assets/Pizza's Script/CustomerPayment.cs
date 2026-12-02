@@ -11,7 +11,7 @@ public class CustomerPayment : MonoBehaviour
     public int pricePerCandy = 20;
     public bool waitForDialogue = true;
 
-    //Payment Randomness
+    
     [SerializeField] private int maxPerPick = 5;
     [SerializeField, Range(0f, 1f)] private float extraChance = 0.7f;
     [SerializeField] private int maxOverpay = 200;

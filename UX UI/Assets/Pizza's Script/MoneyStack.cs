@@ -20,7 +20,7 @@ public class MoneyStack : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     public Denomination denomination = Denomination.Ten;
     public bool smoothDrag = true;
     public float dragFollowSpeed = 2f;
-    public bool debugLog = true; // DEBUG
+    public bool debugLog = true; 
 
     public float heldScaleMultiplier = 1.2f;
     public float scaleSpeed = 10f;

@@ -18,7 +18,7 @@ public class UISpawner : MonoBehaviour
     public bool spawnOnStart = true;
     public bool spawnOnlyOnce = true;
 
-    // Other scripts can listen to this to know how many candies spawned
+    
     public event Action<int> OnSpawned;
     public int LastSpawnCount { get; private set; }
 

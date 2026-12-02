@@ -12,7 +12,7 @@ public class ConpletedLoops : MonoBehaviour
 
     public void Refresh()
     {
-        if (label) label.text = "You got " + Loop.CompletedLoops + " cutomers.";
+        if (label) label.text = "You got " + Loop.CompletedLoops + " customers.";
     }
 
     public void ResetCounter()
