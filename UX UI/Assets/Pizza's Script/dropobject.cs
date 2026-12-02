@@ -9,7 +9,7 @@ public class dropObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
 
     public string dropAreaTag = "DropArea"; 
 
-    public float returnSpeed = 1200f;
+    public float returnSpeed = 1f;
 
     public float heldScaleMultiplier = 1.2f;
     public float scaleSpeed = 10f;
