@@ -11085,7 +11085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerSlider: {fileID: 1938285980}
-  gameTime: 30
+  gameTime: 15
   startDelay: 0
 --- !u!4 &2116080783
 Transform:
