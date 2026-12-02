@@ -1,39 +1,36 @@
 using TMPro;
 using UnityEngine;
 
-public class highScoreManager : MonoBehaviour
-{  
+public class HighScoreManager : MonoBehaviour
+{
     public TMP_Text label;
 
     const string HighScoreKey = "HighScore";
 
-    public static int HighScore => PlayerPrefs.GetInt(HighScoreKey, 0);
+    int highScore;
 
     void Start()
     {
-        Refresh();
+        highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+        UpdateLabel();
     }
 
-    public void Refresh()
+    void Update()
+    {
+        int current = Loop.CompletedLoops;
+
+        if (current > highScore)
+        {
+            highScore = current;
+            PlayerPrefs.SetInt(HighScoreKey, highScore);
+            PlayerPrefs.Save();
+            UpdateLabel();
+        }
+    }
+
+    void UpdateLabel()
     {
         if (label)
-            label.text = HighScore.ToString();
-    }
-
-    public void CheckHighScore()
-    {
-        if (Loop.CompletedLoops > HighScore)
-        {
-            PlayerPrefs.SetInt(HighScoreKey, Loop.CompletedLoops);
-            PlayerPrefs.Save();
-        }
-        Refresh();
-    }
-
-    public void ResetCounter()
-    {
-        CheckHighScore();
-        Loop.ResetLoopCount();
-        Refresh();
+            label.text = "Best: " + highScore;
     }
 }
