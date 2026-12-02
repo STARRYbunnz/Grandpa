@@ -10,14 +10,9 @@ public class Loop : MonoBehaviour
     public DropZone changeZone;
     public RectTransform customerImage;
 
-    public float leaveDelay = 2f;     
-    public float slideDistance = 800f;
-    public float slideSpeed = 1500f;
-    public float nextCustomerDelay = 1f;
-
     [Header("Scene Loop")]
-    public float reloadDelay = 3f;
-    public bool reloadSceneAfterPayment = true;
+    public float reloadDelay = 3f;      
+    public bool loopSceneOnRightLine = true;
 
     public static int CompletedLoops
     {
@@ -25,80 +20,37 @@ public class Loop : MonoBehaviour
         private set { PlayerPrefs.SetInt("CompletedLoops", value); PlayerPrefs.Save(); }
     }
 
-    Vector2 homePos;
+    bool isReloading;
 
-    void Start()
+    void OnEnable()
     {
-        if (customerImage) homePos = customerImage.anchoredPosition;
-    }
-void OnEnable()
-{
-    if (confirm) confirm.OnConfirmedCorrect += OnCustomerDone;
-    if (payment) payment.OnMoneyPutDown += OnMoneyPlaced;
-}
-
-void OnDisable()
-{
-    if (confirm) confirm.OnConfirmedCorrect -= OnCustomerDone;
-    if (payment) payment.OnMoneyPutDown -= OnMoneyPlaced;
-}
-
-void OnMoneyPlaced()
-{
-    if (reloadSceneAfterPayment)
-        StartCoroutine(ReloadScene());
-}
-
-IEnumerator ReloadScene()
-{
-    yield return new WaitForSeconds(reloadDelay);
-    CompletedLoops++;   // นับรอบที่จบแล้ว
-    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-}
-    void OnCustomerDone()
-    {
-        StartCoroutine(CustomerLeavesAndNextArrives());
+        if (confirm) confirm.OnConfirmedCorrect += OnRightLineShown;
     }
 
-    IEnumerator CustomerLeavesAndNextArrives()
+    void OnDisable()
     {
-        yield return new WaitForSeconds(leaveDelay);
-
-        yield return Slide(homePos + Vector2.right * slideDistance);
-
-        ClearChangeZone();
-        payment.ResetForNewCustomer();
-
-        yield return new WaitForSeconds(nextCustomerDelay);
-
-        if (customerImage)
-            customerImage.anchoredPosition = homePos + Vector2.left * slideDistance;
-        yield return Slide(homePos);
-
-        candySpawner.Spawn();
+        if (confirm) confirm.OnConfirmedCorrect -= OnRightLineShown;
     }
 
-    IEnumerator Slide(Vector2 target)
+    void OnRightLineShown()
     {
-        if (!customerImage) yield break;
-        while (Vector2.Distance(customerImage.anchoredPosition, target) > 0.5f)
-        {
-            customerImage.anchoredPosition = Vector2.MoveTowards(
-                customerImage.anchoredPosition, target, slideSpeed * Time.deltaTime);
-            yield return null;
-        }
-        customerImage.anchoredPosition = target;
+        if (!loopSceneOnRightLine || isReloading) return;
+        isReloading = true;               
+        StartCoroutine(LoopScene());
     }
 
-    void ClearChangeZone()
+    IEnumerator LoopScene()
     {
-        if (!changeZone) return;
-        changeZone.stacks.RemoveAll(s => s == null);
-        for (int i = changeZone.stacks.Count - 1; i >= 0; i--)
-        {
-            MoneyStack s = changeZone.stacks[i];
-            changeZone.RemoveStack(s);
-            Destroy(s.gameObject);
-        }
+        yield return new WaitForSeconds(reloadDelay);
+
+        CompletedLoops++;
+        Debug.Log($"Loop completed: {CompletedLoops}");
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public static void ResetLoopCount()
+    {
+        PlayerPrefs.DeleteKey("CompletedLoops");
     }
 }

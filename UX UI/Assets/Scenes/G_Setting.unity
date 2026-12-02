@@ -2382,7 +2382,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 552058688}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04b70d38d87a0a946a47092743982bdb, type: 3}
   m_Name: 
@@ -2392,12 +2392,8 @@ MonoBehaviour:
   candySpawner: {fileID: 947310234}
   changeZone: {fileID: 808300052}
   customerImage: {fileID: 408970090}
-  leaveDelay: 2
-  slideDistance: 800
-  slideSpeed: 1500
-  nextCustomerDelay: 1
-  reloadDelay: 3
-  reloadSceneAfterPayment: 1
+  reloadDelay: 1
+  loopSceneOnRightLine: 1
 --- !u!1 &605853012
 GameObject:
   m_ObjectHideFlags: 0
@@ -11089,7 +11085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerSlider: {fileID: 1938285980}
-  gameTime: 10
+  gameTime: 30
   startDelay: 0
 --- !u!4 &2116080783
 Transform:
